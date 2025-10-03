@@ -1,0 +1,171 @@
+<%-include('partial/header.ejs') %>
+  <!-- content -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row justify-content-md-center">
+        <% if(errors.length > 0){ %>
+            <div class="col-md-6">
+              <ul class="alert alert-danger list-unstyled" role="alert">
+                <% errors.forEach((error)=>{%>
+                  <li><%=error.msg _%></li>
+                  <%}) %>
+
+              </ul>
+            </div>
+            <% } %>
+        <div class="col-md-8">
+          <div class="card">
+            <div class="card-header card-title">
+              <div class="d-flex justify-content-between align-items-center">
+                 <strong>Add data</strong>
+              <a href="/show" class="btn btn-info text-white">Show</a>
+              </div>
+             
+            </div>
+            <div class="card-body">
+
+              <form action="/" method="POST" enctype="multipart/form-data" >
+                <div class="row">
+                  <div class="col-md-12 d-flex flex-column gap-3">
+                    <div class="form-group row">
+                      <label for="first_name" class="col-md-3 col-form-label">First Name</label>
+                      <div class="col-md-9">
+                        <input type="text" name="first_name" id="first_name" class="form-control" value="<%=message.first_name %>">
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label for="last_name" class="col-md-3 col-form-label">Last Name</label>
+                      <div class="col-md-9">
+
+                        <input type="text" name="last_name" id="last_name" value="<%=message.last_name %>" class="form-control">
+
+                      </div>
+
+                    </div>
+
+                    <div class="form-group row">
+
+                      <label for="email" class="col-md-3 col-form-label">Email</label>
+
+                      <div class="col-md-9">
+
+                        <input type="text" name="email" id="email" value="<%=message.email %>"  class="form-control">
+
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label for="password" class="col-md-3 col-form-label">password</label>
+                      <div class="col-md-9">
+                        <input type="text" name="password" id="password" value="<%=message.password %>" class="form-control">
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label for="cpassword" class="col-md-3 col-form-label">confirm password</label>
+                      <div class="col-md-9">
+                        <input type="text" name="cpassword" id="cpassword" value="<%=message.cpassword %>" class="form-control">
+                      </div>
+                    </div>
+
+                    <div class="form-group row">
+                      <label class="col-md-3 col-form-label" for="file">upload your file</label>
+                      <div class="col-md-9">
+                        <input type="file" class="form-control" id="file" name="file" />
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-md-3 col-form-label" for="state">state</label>
+                      <div class="col-md-9">
+                        <select class="form-select" name="state" aria-label="Default select example">
+                          <option value="na"  selected>select your state</option>
+                          <option value="bihar" <%=(message.state=="bihar")?'selected':''  %> >Bihar</option>
+                          <option value="Andhra Pradesh" <%=(message.state=="Andhra Pradesh")?'selected':''  %>>Andhra Pradesh</option>
+                          <option value="Assam" <%=(message.state=="Assam")?'selected':''%> >Assam</option>
+                          <option value="Kerala" <%=(message.state=="Kerala")?'selected':''%> >Kerala</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label for="gender" class="col-md-3 col-form-label">Gender</label>
+                      <div class="col-md-9 d-flex gap-4">
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" <%=(message.gender=="m")?'checked':''  %> value="m" id="male" name="gender">
+                          <label class="form-check-label" for="male">
+                            Male
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" value="f" <%=(message.gender=="f")?'checked':''  %> id="female" name="gender">
+                          <label class="form-check-label" for="female">
+                            Female
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label for="gender" class="col-md-3 col-form-label">Language learned</label>
+                      <div class="col-md-9 d-flex gap-4">
+                        <% const langs = [].concat((message && message.language) || []); %>
+
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" value="php" id="php" <%=langs.includes('php') ? 'checked' : '' %> name="language[]">
+                          <label class="form-check-label" for="php">
+                            Php 
+                          </label>
+                        </div>
+                        
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" value="java" id="java" <%=langs.includes('java') ? 'checked' : '' %>  name="language[]">
+                          <label class="form-check-label" for="java">
+                            Java
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" value="js" id="js"  <%=langs.includes('js') ? 'checked' : '' %> name="language[]">
+                          <label class="form-check-label" for="js">
+                            Js
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" value="python" id="python" <%=langs.includes('python') ? 'checked' : '' %>  name="language[]">
+                          <label class="form-check-label" for="python">
+                            Python
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-group row">
+                      <label for="name" class="col-md-3 col-form-label">Address</label>
+                      <div class="col-md-9">
+                        <textarea name="address" id="address" rows="3" class="form-control"><%=message.address?message.address:'' %></textarea>
+                      </div>
+                    </div>
+                    <hr>
+                    <div class="form-group row mb-0">
+
+                      <div class="col-md-9 offset-md-3">
+
+                        <button type="submit" class="btn btn-primary">Signup</button>
+                       <a href="/login" class="btn btn-info text-white">Login</a>
+                        <a href="/" class="btn btn-outline-secondary">Cancel</a>
+                        
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </form>
+
+            </div>
+
+          </div>
+          
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <%-include('partial/footer.ejs') %>

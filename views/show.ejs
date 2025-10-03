@@ -1,0 +1,194 @@
+<%-include('partial/header.ejs') %>
+    <main class="py-5">
+        <div class="container">
+
+            <div class="row">
+                <%#jsonmetadata=JSON.stringify(pagination)%>
+                <div class="col-md-12">
+
+                    <div class="card">
+
+                        <div class="card-header card-title">
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex">
+                                    <h2 class="mb-0">All data </h2>
+                                    <%if(isLoggedIn){%>
+                                    <h2 class="mb-0">  (Hello <%=key %> )</h2>
+                                <%}%>
+                                </div>
+                                
+                                <div class="d-flex gap-2">
+                                    
+                                 <a href="/" class="btn btn-primary">Add</a>
+                                 <%if(isLoggedIn){%>
+                                     <a href="/logout" class="btn btn-primary">logout</a>
+                                <%}%>
+                                </div>
+                               
+
+                            </div>
+
+                        </div>
+
+                        <div class="card-body px-1 py-3">
+                            <table class="table table-striped table-hover ">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="wd-5">Sno.</th>
+                                        <th scope="col" class="wd-10">First Name</th>
+                                        <th scope="col" class="wd-10">Last Name</th>
+                                        <th scope="col" class="wd-10">Email</th>
+                                        <th scope="col " class="wd-10">state</th>
+                                        <th scope="col " class="wd-5">gender</th>
+                                        <th scope="col " class="wd-15">language</th>
+                                        <th scope="col " class="wd-5">image</th>
+                                        <th scope="col " class="wd-20">address</th>
+                                        <th scope="col " class="wd-15">action</th>
+
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <!-- for future use -->
+
+                                    <!-- <tr>
+
+                                        <td>1</td>
+
+                                        <td>vikash</td>
+
+                                        <td>kumar</td>
+
+                                        <td>vdk@gmail.com</td>
+
+                                        <td>34737277</td>
+
+
+                                    </tr> -->
+
+                                    <% result.forEach((data,key)=>{%>
+                                        <tr>
+
+                                            <td>
+                                                <span class="text-break">
+                                                    <%=(pagination.offset || 0) + key + 1 %>
+                                                </span>
+
+                                            </td>
+
+                                            <td>
+                                                <%=data.fname %>
+                                            </td>
+
+                                            <td>
+                                                <%=data.lname %>
+                                            </td>
+
+                                            <td>
+                                                <span class="text-break">
+                                                    <%=data.email %>
+                                                </span>
+
+                                            </td>
+
+                                            <td>
+                                                <%=data.state %>
+                                            </td>
+                                            <td>
+                                                <%if(data.gender=="m" ){%>
+                                                    <span>Male</span>
+                                                    <%}else if(data.gender=="f" ){%>
+                                                        <span>Female</span>
+                                                        <% }%>
+                                            </td>
+                                            <td>
+                                                <span class="text-break">
+                                                    <%=data.language %>
+                                                </span>
+
+                                            </td>
+
+                                            <td>
+                                                <% if(data.image!="" ||data.image!=null){%>
+                                                    <span class="imagebox"><img src="/uploads/<%=data.image %>"
+                                                            <%=data.image %> width="100%" height="100%"></span>
+
+                                                    <%}else{ %>
+                                                        <span class="imagebox">no image</span>
+
+                                                        <%}%>
+
+                                            </td>
+                                            <td>
+                                                <span class="text-break">
+                                                    <%=data.address %>
+                                                </span>
+
+                                            </td>
+                                            <td>
+                                                <span class="icons"><a href="/edit/<%=data.id%>"><svg fill="#000000"
+                                                            width="16px" height="16px" viewBox="0 0 1024 1024"
+                                                            class="icon" xmlns="http://www.w3.org/2000/svg">
+                                                            <path fill="#000000"
+                                                                d="M832 512a32 32 0 1164 0v352a32 32 0 01-32 32H160a32 32 0 01-32-32V160a32 32 0 0132-32h352a32 32 0 010 64H192v640h640V512z" />
+                                                            <path fill="#000000"
+                                                                d="M469.952 554.24l52.8-7.552L847.104 222.4a32 32 0 10-45.248-45.248L477.44 501.44l-7.552 52.8zm422.4-422.4a96 96 0 010 135.808l-331.84 331.84a32 32 0 01-18.112 9.088L436.8 623.68a32 32 0 01-36.224-36.224l15.104-105.6a32 32 0 019.024-18.112l331.904-331.84a96 96 0 01135.744 0z" />
+                                                        </svg></a></span>
+                                                <span class="icons"><a href="/delete/<%=data.id%>"><svg width="16px"
+                                                            height="16px" viewBox="0 0 24 24" fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg">
+                                                            <path
+                                                                d="M7 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2h4a1 1 0 1 1 0 2h-1.069l-.867 12.142A2 2 0 0 1 17.069 22H6.93a2 2 0 0 1-1.995-1.858L4.07 8H3a1 1 0 0 1 0-2h4V4zm2 2h6V4H9v2zM6.074 8l.857 12H17.07l.857-12H6.074zM10 10a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1zm4 0a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1z"
+                                                                fill="#0D0D0D" />
+                                                        </svg></a></span>
+                                            </td>
+
+
+                                        </tr>
+                                        <% }) %>
+
+
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+                        <nav aria-label="Page navigation example " class="mx-auto">
+                        <ul class="pagination">
+                            <% let i=1; %>
+                            <% if(pagination.haspreviouspage){%>
+                                 <li class="page-item">
+                                <a class="page-link" href="?page=<%=pagination.currentPage-1%>" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                    <span class="sr-only"></span>
+                                </a>
+                            </li>
+                           <% } %>
+                           
+                            <% while (i<=pagination.totalPages) {%>
+                                <li class="page-item"><a class="page-link" href="?page=<%=i%>"><%=i %></a></li>
+                                <% i++; %>
+                            <%}%>
+                            <% if(pagination.hasnextpage){%>
+                                <li class="page-item">
+                                <a class="page-link" href="?page=<%=pagination.currentPage+1%>" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                    <span class="sr-only"></span>
+                                </a>
+                                </li>
+                            <% } %>
+                            
+                        </ul>
+                    </nav>
+                    </div>
+
+                </div>
+                
+            </div>
+
+        </div>
+
+    </main>
+    <%-include('partial/footer.ejs') %>

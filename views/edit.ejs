@@ -1,0 +1,209 @@
+<%- include('partial/header.ejs') %>
+<main class="py-5">
+  <div class="container">
+    <div class="row justify-content-md-center">
+      <% if (errors && errors.length > 0) { %>
+        <div class="col-md-6">
+          <ul class="alert alert-danger list-unstyled" role="alert">
+            <% errors.forEach((error) => { %>
+              <li><%= error.msg %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <div class="col-md-8">
+        <div class="card">
+          <div class="card-header card-title">
+            <strong>Update data</strong>
+          </div>
+
+          <div class="card-body">
+            <% let result; if (Array.isArray(data)) { result = data[0]; } else { result = data; } %>
+
+            <form action="/edit/<%= result.id %>" method="POST" enctype="multipart/form-data">
+              <div class="row">
+                <div class="col-md-12 d-flex flex-column gap-3">
+                  <div class="form-group row">
+                    <input type="hidden" name="id" value="<%= result.id %>">
+                    <label for="first_name" class="col-md-3 col-form-label">First Name</label>
+                    <div class="col-md-9">
+                      <input type="text" name="first_name" id="first_name" class="form-control"
+                             value="<%= result.fname || result.first_name %>">
+                    </div>
+                  </div>
+
+                  <div class="form-group row">
+                    <label for="last_name" class="col-md-3 col-form-label">Last Name</label>
+                    <div class="col-md-9">
+                      <input type="text" name="last_name" id="last_name"
+                             value="<%= result.lname || result.last_name %>" class="form-control">
+                    </div>
+                  </div>
+
+                  <div class="form-group row">
+                    <label for="email" class="col-md-3 col-form-label">Email</label>
+                    <div class="col-md-9">
+                      <input type="text" name="email" id="email" value="<%= result.email %>" class="form-control">
+                    </div>
+                  </div>
+
+                  <div class="form-group row">
+                    <label for="password" class="col-md-3 col-form-label">password</label>
+                    <div class="col-md-9">
+                      <input type="text" name="password" id="password"
+                             value="<%# (result.first_name) ? result.password : '' %>" class="form-control">
+                    </div>
+                  </div>
+
+                  <div class="form-group row">
+                    <label for="cpassword" class="col-md-3 col-form-label">confirm password</label>
+                    <div class="col-md-9">
+                      <input type="text" name="cpassword" id="cpassword"
+                             value="<%# (result.first_name) ? result.cpassword : '' %>" class="form-control">
+                    </div>
+                  </div>
+
+                  <div class="form-group row">
+                    <label class="col-md-3 col-form-label" for="file">Update your image</label>
+                    <input type="hidden" name="imagesrc" id="imagesrc" value="<%= result.image || result.imagesrc %>">
+                    <div class="col-md-9" id="imagebox">
+                      
+                      <% if (result.image || result.imagesrc) { %>
+                        <img src="/uploads/<%= result.image || result.imagesrc %>" class="img-thumbnail" width="160" height="180">
+                        <button type="button" id="removeImageBtn" class="btn btn-danger btn-sm mt-2">Remove</button>
+                        <input type="hidden" name="remove_image" id="remove_image" value="false">
+                      <% } else { %>
+                        
+                        <input type="file" class="form-control" name="file" />
+                         <input type="hidden" name="remove_image" id="remove_image" value="true">
+                      <% } %>
+                    </div> <!-- col-md-9 -->
+                  </div>
+
+                  <div class="form-group row">
+                    <label class="col-md-3 col-form-label" for="state">state</label>
+                    <div class="col-md-9">
+                      <select class="form-select" name="state" aria-label="Default select example">
+                        <option value="na" selected>select your state</option>
+                        <option value="bihar" <%= (result.state == "bihar") ? 'selected' : '' %> >Bihar</option>
+                        <option value="Andhra Pradesh" <%= (result.state == "Andhra Pradesh") ? 'selected' : '' %> >Andhra Pradesh</option>
+                        <option value="Assam" <%= (result.state == "Assam") ? 'selected' : '' %> >Assam</option>
+                        <option value="Kerala" <%= (result.state == "Kerala") ? 'selected' : '' %> >Kerala</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group row">
+                    <label for="gender" class="col-md-3 col-form-label">Gender</label>
+                    <div class="col-md-9 d-flex gap-4">
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" <%= (result.gender == "m") ? 'checked' : '' %>
+                               value="m" id="male" name="gender">
+                        <label class="form-check-label" for="male">Male</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" value="f"
+                               <%= (result.gender == "f") ? 'checked' : '' %> id="female" name="gender">
+                        <label class="form-check-label" for="female">Female</label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group row">
+                    <label for="language" class="col-md-3 col-form-label">Language learned</label>
+                    <div class="col-md-9 d-flex gap-4">
+                      <% let langs; %>
+                      <% if (result.language === 0) {
+                           langs = [];
+                         } else if (Array.isArray(result.language)) {
+                           langs = result.language || [];
+                         } else if (typeof result.language === 'string') {
+                           langs = (result.language.split(",") || []);
+                         } else {
+                           langs = [];
+                         } %>
+
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="php" id="php"
+                               <%= langs.includes('php') ? 'checked' : '' %> name="language[]">
+                        <label class="form-check-label" for="php">Php</label>
+                      </div>
+
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="java" id="java"
+                               <%= langs.includes('java') ? 'checked' : '' %> name="language[]">
+                        <label class="form-check-label" for="java">Java</label>
+                      </div>
+
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="js" id="js"
+                               <%= langs.includes('js') ? 'checked' : '' %> name="language[]">
+                        <label class="form-check-label" for="js">Js</label>
+                      </div>
+
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="python" id="python"
+                               <%= langs.includes('python') ? 'checked' : '' %> name="language[]">
+                        <label class="form-check-label" for="python">Python</label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group row">
+                    <label for="address" class="col-md-3 col-form-label">Address</label>
+                    <div class="col-md-9">
+                      <textarea name="address" id="address" rows="3" class="form-control"><%= result.address ? result.address : '' %></textarea>
+                    </div>
+                  </div>
+
+                  <hr>
+
+                  <div class="form-group row mb-0">
+                    <div class="col-md-9 offset-md-3">
+                      <button type="submit" class="btn btn-primary">Update</button>
+                      <a href="/show" class="btn btn-outline-secondary">Cancel</a>
+                      <a href="/show" class="btn btn-info text-white">Show</a>
+                    </div>
+                  </div>
+
+                </div> 
+              </div> 
+            </form>
+
+          </div> 
+        </div> 
+      </div> 
+    </div> 
+  </div> 
+</main>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const removeBtn = document.getElementById("removeImageBtn");
+    const filebox = document.getElementById("imagebox");
+
+    if (removeBtn) {
+      const fileUploadDiv = document.createElement("div");
+      fileUploadDiv.innerHTML = "<input type='file' class='form-control mt-2' id='file' name='file' />";
+
+      removeBtn.addEventListener("click", () => {
+        // document.getElementById("imagesrc").value = '';
+        document.getElementById("remove_image").value = "true";
+        removeBtn.parentElement.querySelector("img").remove();
+        removeBtn.remove();
+        filebox.appendChild(fileUploadDiv);
+      });
+    //       const fileInput = document.getElementById('file');
+    // const selectedFiles = fileInput.files;
+    //     if (selectedFiles.length > 0) {
+    //       console.log("dd");
+    //     document.getElementById("remove_image").value = "false";
+    // } else {
+    //     document.getElementById("remove_image").value = "true";
+    // }
+
+    }
+  });
+</script>
+<%- include('partial/footer.ejs') %>

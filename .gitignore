@@ -1,0 +1,8 @@
+# Dependencies
+# This directory is where npm installs all of a project's dependencies.
+# It can be recreated by running `npm install`.
+node_modules/
+
+# Environment variables
+# This file stores sensitive information, like API keys and passwords.
+.env

@@ -1,0 +1,77 @@
+<%-include('partial/header.ejs') %>
+  <!-- content -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row justify-content-md-center">
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header card-title">
+              <div class="d-flex justify-content-between align-items-center">
+                 <strong>Login</strong>
+              <a href="/show" class="btn btn-info text-white">Show</a>
+              </div>
+            </div>
+            <div class="card-body">
+              <form action="/login" method="POST"  >
+                <div class="row">
+                  <div class="col-md-12 d-flex flex-column gap-3">
+                    
+                    <div class="form-group row">
+
+                      <label for="email" class="col-md-3 col-form-label">Email</label>
+
+                      <div class="col-md-9">
+
+                        <input type="text" name="email" id="email" value=""  class="form-control">
+
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label for="password" class="col-md-3 col-form-label">password</label>
+                      <div class="col-md-9">
+                        <input type="text" name="password" id="password" value="" class="form-control">
+                      </div>
+                    </div>
+                    <% if((customerror.length >0)|| (errors.length > 0)){%>
+                    <div class="col-md-12 mt-5">
+                            <ul class="alert alert-danger list-unstyled m-0" role="alert">
+                            <% if(customerror){%>
+                                <li><%=customerror %></li>
+                            <%} %>
+                            <% if(errors.length>0){%>
+                                <% errors.forEach((error)=>{%>
+                                  <li><%=error.msg _%></li>
+                                <%})%>
+                            <%} %>
+                         </ul>
+                    </div>
+                     <%} %>
+                    <hr>
+                    <div class="form-group row mb-0">
+
+                      <div class="col-md-9 offset-md-3">
+
+                         <button type="submit" class="btn btn-primary">Login</button>
+                         <a href="/" class="btn btn-info text-white">Sign Up</a>
+                        <a href="/login" class="btn btn-outline-secondary">Cancel</a>
+                        
+                      </div>
+
+                    </div>
+                    
+                  </div>
+
+                </div>
+
+              </form>
+
+            </div>
+
+          </div>
+          
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <%-include('partial/footer.ejs') %>
